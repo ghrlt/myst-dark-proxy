@@ -279,7 +279,7 @@ The node image comes from upstream, and `MYST_IMAGE_TAG` is the whole policy:
 | | |
 |---|---|
 | unset, or `latest` | follows upstream; `make update` pulls whatever is newest |
-| `1.39.9-alpine` | pinned; nothing moves until you edit `.env` |
+| `1.40.0-alpine` | pinned; nothing moves until you edit `.env` |
 
 ```bash
 make update-check   # what has moved: the node image, this checkout vs releases
@@ -287,7 +287,7 @@ make update         # pull, rebuild, recreate what changed
 ```
 
 Upstream tags releases with an `-alpine` suffix and publishes no bare number, so
-`1.39.9-alpine` is a tag and `1.39.9` is not. Pinning is the safer setting for a
+`1.40.0-alpine` is a tag and `1.40.0` is not. Pinning is the safer setting for a
 relay whose behaviour you have verified: proxy mode is undocumented, and an
 upstream release can change it without saying so. Run `make verify` after an
 update - that is the check that it did not.

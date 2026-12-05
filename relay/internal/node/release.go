@@ -25,7 +25,7 @@ import (
 )
 
 // DefaultVersion is the node release this relay is built and tested against.
-const DefaultVersion = "1.39.9"
+const DefaultVersion = "1.40.0"
 
 // Archive describes one downloadable node build.
 type Archive struct {
@@ -47,6 +47,20 @@ func (a Archive) BinaryName() string {
 // release is caught at install time instead of trusted blindly. They were
 // computed from the published archives.
 var releases = map[string]map[string]Archive{
+	"1.40.0": {
+		"windows/amd64": {
+			URL:    "https://github.com/mysteriumnetwork/node/releases/download/1.40.0/myst_windows_amd64.zip",
+			SHA256: "95f17df50d7fbf26a301ab4f9ba759e503c2cbc034f86f15bda32aff00f26304",
+			Member: "myst.exe",
+			Kind:   "zip",
+		},
+		"linux/amd64": {
+			URL:    "https://github.com/mysteriumnetwork/node/releases/download/1.40.0/myst_linux_amd64.tar.gz",
+			SHA256: "ce3ce363949f263e880e67daa7865cb71e33f9d7151c383e73ebe1588a11ad3b",
+			Member: "./myst",
+			Kind:   "targz",
+		},
+	},
 	"1.39.9": {
 		"windows/amd64": {
 			URL:    "https://github.com/mysteriumnetwork/node/releases/download/1.39.9/myst_windows_amd64.zip",
