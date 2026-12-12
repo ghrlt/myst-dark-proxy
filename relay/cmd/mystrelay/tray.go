@@ -505,13 +505,20 @@ func (a *trayApp) showBalance() {
 	}
 	var b strings.Builder
 	fmt.Fprintf(&b, "%s MYST\n\n", bal.MYST)
+	if bal.Channel != "" {
+		// The identity's payment channel is where its money sits: MYST sent to
+		// it is what the balance above counts, so it is the address to top up.
+		fmt.Fprintf(&b, "top-up address %s\n", bal.Channel)
+		b.WriteString("               send MYST on Polygon to this address\n\n")
+	}
 	fmt.Fprintf(&b, "identity       %s\n", bal.Identity)
 	fmt.Fprintf(&b, "registration   %s\n", bal.Registration)
-	if bal.Channel != "" {
-		fmt.Fprintf(&b, "channel        %s\n", bal.Channel)
-	}
 	fmt.Fprintf(&b, "\nRead from the node at %s.\n", bal.At.Local().Format("15:04:05"))
-	b.WriteString("Top it up in the Mysterium app; this service spends an identity,\nit does not fund one.")
+	if bal.Channel != "" {
+		b.WriteString("A top-up shows here once the transfer has confirmed on Polygon.")
+	} else {
+		b.WriteString("The node gave no top-up address; top it up in the Mysterium app.")
+	}
 	systray.Show("MYST balance", b.String())
 }
 

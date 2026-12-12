@@ -459,7 +459,7 @@ func cmdBalance(args []string) error {
 	fmt.Printf("  identity     %s\n", b.Identity)
 	fmt.Printf("  registration %s\n", b.Registration)
 	if b.Channel != "" {
-		fmt.Printf("  channel      %s\n", b.Channel)
+		fmt.Printf("  top-up       %s  (send MYST on Polygon)\n", b.Channel)
 	}
 	fmt.Println()
 	return nil
